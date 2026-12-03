@@ -67,6 +67,11 @@ def main() -> None:
     readme = readme.replace("](LICENSE)", f"]({REPO_URL}/blob/main/LICENSE)")
     (DOCS / "index.md").write_text(readme, encoding="utf-8")
 
+    # Search-engine verification files (e.g. google1234abcd.html from Google
+    # Search Console) placed in the repo root are published at the site root.
+    for verify in ROOT.glob("google*.html"):
+        shutil.copy(verify, DOCS / verify.name)
+
     nav_lines = ["nav:", "  - Home: index.md"]
     total = 0
 
