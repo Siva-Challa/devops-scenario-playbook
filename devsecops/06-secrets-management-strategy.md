@@ -40,7 +40,7 @@ Level 4: no secrets at all where possible (workload identity, OIDC) ✅✅✅
 
 - Scan Git repositories (including history) with **gitleaks** / **trufflehog**.
 - List CI/CD variables, Kubernetes Secrets, server config files.
-- Interview teams: *"what does your app need to connect to?"*
+- Ask each team: *"what does your app need to connect to?"*
 
 Record: **what** it is, **who** owns it, **where** it's used, **when** it was last rotated.
 
