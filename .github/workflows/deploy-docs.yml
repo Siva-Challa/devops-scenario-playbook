@@ -1,0 +1,63 @@
+name: Deploy website
+
+# Build the playbook website and publish it to GitHub Pages.
+on:
+  push:
+    branches: [main]          # publish on every merge to main
+  pull_request:               # on PRs: build only, to catch broken links early
+  workflow_dispatch:          # allow a manual run from the Actions tab
+
+permissions:
+  contents: read
+
+env:
+  NO_MKDOCS_2_WARNING: "1"   # hide the Material end-of-life banner in logs
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      # Actions are pinned to a full commit SHA (can't be moved or tampered with).
+      # The comment shows the version; Dependabot updates both. See .github/dependabot.yml
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-docs.txt
+
+      - name: Install MkDocs
+        run: pip install -r requirements-docs.txt
+
+      - name: Prepare docs folder and sidebar
+        run: python scripts/build_docs.py
+
+      - name: Build site (--strict fails on broken links)
+        run: mkdocs build --strict -f mkdocs.gen.yml
+
+      - name: Upload site
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: site
+
+  deploy:
+    if: github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write            # publish to GitHub Pages
+      id-token: write         # prove the deployment came from this workflow
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

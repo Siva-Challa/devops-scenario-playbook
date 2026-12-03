@@ -1,0 +1,26 @@
+version: 2
+updates:
+  # Keep the SHA-pinned actions in .github/workflows up to date
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    commit-message:
+      prefix: "ci"
+    labels: ["dependencies"]
+    groups:
+      all-actions:
+        patterns: ["*"]
+
+  # Keep MkDocs / Material in requirements-docs.txt up to date
+  - package-ecosystem: "pip"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    commit-message:
+      prefix: "docs"
+    labels: ["dependencies"]
+    groups:
+      mkdocs:
+        patterns: ["*"]
