@@ -128,3 +128,4 @@ Non-zero `insert_failed` points to a known Linux race condition with parallel UD
 ### 🔗 Related
 - [One app can't reach another app's Service](06-service-not-reachable.md)
 - [Many services start timing out at once](../sre/04-cascading-timeouts.md)
+- [Cluster upgrade broke CoreDNS in production](29-coredns-broken-after-upgrade.md)

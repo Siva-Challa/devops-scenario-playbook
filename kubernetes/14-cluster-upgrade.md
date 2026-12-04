@@ -132,3 +132,4 @@ Run smoke tests, check dashboards and error rates.
 ### 🔗 Related
 - [A node shows NotReady](08-node-notready.md)
 - [Rolling updates still cause a few seconds of errors](07-rolling-update-drops-requests.md)
+- [Cluster upgrade broke CoreDNS in production](29-coredns-broken-after-upgrade.md)

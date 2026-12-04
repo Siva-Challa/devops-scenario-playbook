@@ -130,3 +130,4 @@ Sometimes the new pods run, but users see old content because of a **CDN or brow
 ### 🔗 Related
 - [Pod stuck in ImagePullBackOff](03-imagepullbackoff.md)
 - [Promote the same artifact from Dev to Prod](../cicd/04-promote-same-artifact.md)
+- [Deployment succeeded, but traffic still goes to the old version](27-traffic-still-goes-to-old-version.md)
