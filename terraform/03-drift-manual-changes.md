@@ -121,3 +121,4 @@ terraform plan -detailed-exitcode
 ### 🔗 Related
 - [Plan wants to destroy the production database](05-plan-destroys-prod-db.md)
 - [Import existing resources](07-import-existing-resources.md)
+- [Apply fails because of drift on live, critical infrastructure](18-drift-blocks-apply-on-critical-infra.md)

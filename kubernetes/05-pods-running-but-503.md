@@ -152,3 +152,4 @@ kubectl rollout undo deployment/web
 ### 🔗 Related
 - [Service has no endpoints / not reachable](06-service-not-reachable.md)
 - [Rolling updates still drop requests](07-rolling-update-drops-requests.md)
+- [Pods are healthy, but users get 504 Gateway Timeout](28-pods-healthy-but-504.md)

@@ -98,3 +98,4 @@ ERROR  Connection refused: payments-api:8443
 ### 🔗 Related
 - [A bad release reached production](../cicd/01-bad-release-rollback.md)
 - [Running database migrations safely](../cicd/06-database-migrations.md)
+- [The rollback script fails mid-outage](18-rollback-script-fails-sla-clock.md)

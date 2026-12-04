@@ -2,7 +2,7 @@
 
 Real-world **DevOps, DevSecOps, Cloud and SRE** scenarios, the kind of production problems engineers face every day. Each one is explained **step by step**, so even someone new to the field can follow along.
 
-**160 scenarios** across Kubernetes, Docker, CI/CD, GitOps, Terraform, AWS, Azure, Google Cloud, DevSecOps, SRE, Linux and architecture.
+**166 scenarios** across Kubernetes, Docker, CI/CD, GitOps, Terraform, AWS, Azure, Google Cloud, DevSecOps, SRE, Linux and architecture.
 
 🌐 **Read it as a website, with search:** https://siva-challa.github.io/devops-scenario-playbook/
 
@@ -27,18 +27,37 @@ Every file follows the same structure:
 
 | Topic | Scenarios |
 |---|---|
-| ☸️ Kubernetes | 26 |
+| ☸️ Kubernetes | 29 |
 | 🐳 Docker | 12 |
 | 🚀 CI/CD | 16 |
 | 🔀 GitOps & Git | 9 |
-| 🏗️ Terraform | 17 |
-| ☁️ AWS | 20 |
+| 🏗️ Terraform | 18 |
+| ☁️ AWS | 21 |
 | 🔷 Azure | 11 |
 | 🟢 Google Cloud | 3 |
 | 🔐 DevSecOps | 11 |
-| 📟 SRE & Observability | 17 |
+| 📟 SRE & Observability | 18 |
 | 🐧 Linux & Networking | 13 |
 | 🧭 Architecture & Leadership | 5 |
+
+## 🔥 Toughest production scenarios
+
+Ten situations that test whether you can stay calm and think clearly when production breaks. Try answering each one yourself before opening the walkthrough.
+
+| # | Situation | Walkthrough |
+|---|---|---|
+| 1 | A deployment succeeded, but traffic still goes to the old version | [Kubernetes 27](kubernetes/27-traffic-still-goes-to-old-version.md) |
+| 2 | Pods are healthy in `kubectl get pods`, but users get 504 errors | [Kubernetes 28](kubernetes/28-pods-healthy-but-504.md) |
+| 3 | The AWS bill tripled overnight with no deployments | [AWS 21](aws/21-bill-tripled-overnight.md) |
+| 4 | The CI/CD pipeline takes 40+ minutes and must get under 10 without more hardware | [CI/CD 2](cicd/02-slow-pipeline.md) |
+| 5 | Infra team says stable, devs say slow, monitoring is all green | [SRE 2](sre/02-dashboards-green-users-complain.md) |
+| 6 | Terraform apply fails due to drift on live, critical infrastructure | [Terraform 18](terraform/18-drift-blocks-apply-on-critical-infra.md) |
+| 7 | The rollback script fails mid-outage, 5 minutes before SLA breach | [SRE 18](sre/18-rollback-script-fails-sla-clock.md) |
+| 8 | A secret was committed to GitHub and has already been cloned | [DevSecOps 2](devsecops/02-secret-committed-to-git.md) |
+| 9 | A cluster upgrade worked in staging but broke CoreDNS in production | [Kubernetes 29](kubernetes/29-coredns-broken-after-upgrade.md) |
+| 10 | A failure you caused yourself: what happened and what changed | [SRE 17](sre/17-you-caused-an-outage.md) |
+
+---
 
 ## ☸️ Kubernetes
 
@@ -70,6 +89,9 @@ Every file follows the same structure:
 | 24 | [Someone deleted a namespace in production](kubernetes/24-namespace-deleted-in-production.md) | Intermediate → Advanced |
 | 25 | [One team's workload starves everyone else in a shared cluster](kubernetes/25-multi-tenant-noisy-neighbour.md) | Intermediate → Advanced |
 | 26 | [What happens between `kubectl apply` and a running pod?](kubernetes/26-what-happens-on-kubectl-apply.md) | Beginner → Intermediate |
+| 27 | [Deployment succeeded, but traffic still goes to the old version](kubernetes/27-traffic-still-goes-to-old-version.md) | Intermediate → Advanced |
+| 28 | [Pods are healthy, but users get 504 Gateway Timeout](kubernetes/28-pods-healthy-but-504.md) | Intermediate → Advanced |
+| 29 | [Cluster upgrade worked in staging, but broke CoreDNS in production](kubernetes/29-coredns-broken-after-upgrade.md) | Advanced |
 
 ## 🐳 Docker
 
@@ -144,6 +166,7 @@ Every file follows the same structure:
 | 15 | [A Terraform-managed resource was deleted manually in the console](terraform/15-resource-deleted-in-console.md) | Beginner → Intermediate |
 | 16 | [Running Terraform securely in a CI/CD pipeline](terraform/16-terraform-securely-in-cicd.md) | Intermediate |
 | 17 | [Apply fails randomly because of hidden dependencies (`depends_on`)](terraform/17-hidden-dependencies-depends-on.md) | Intermediate |
+| 18 | [Terraform apply fails because of drift, and the infrastructure is live and critical](terraform/18-drift-blocks-apply-on-critical-infra.md) | Advanced |
 
 ## ☁️ AWS
 
@@ -169,6 +192,7 @@ Every file follows the same structure:
 | 18 | [Route 53: routing users and failing over between regions](aws/18-route53-routing-and-failover.md) | Beginner → Intermediate |
 | 19 | [IAM policies vs permission boundaries vs SCPs](aws/19-iam-role-boundary-scp.md) | Intermediate |
 | 20 | [Disaster recovery: choosing a strategy (RTO and RPO)](aws/20-disaster-recovery-strategy.md) | Intermediate → Advanced |
+| 21 | [The AWS bill tripled overnight, and nobody deployed anything](aws/21-bill-tripled-overnight.md) | Intermediate → Advanced |
 
 ## 🔷 Azure
 
@@ -231,6 +255,7 @@ Every file follows the same structure:
 | 15 | [How do you know your failover actually works? (Chaos engineering)](sre/15-test-failover-chaos-engineering.md) | Intermediate → Advanced |
 | 16 | [Would you stop a production release under business pressure?](sre/16-stop-release-under-pressure.md) | Intermediate → Advanced |
 | 17 | [You (or a teammate) caused a production outage](sre/17-you-caused-an-outage.md) | Beginner → Intermediate |
+| 18 | [The rollback script fails mid-outage, with 5 minutes until SLA breach](sre/18-rollback-script-fails-sla-clock.md) | Advanced |
 
 ## 🐧 Linux & Networking
 
